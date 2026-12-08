@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   SAHRAN — Violet Ember Design System & Accessibility Foundations (M1.2)
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Raw Violet Ember Palette */
+  --palette-deep-ink: #17141b;
+  --palette-plum: #29202d;
+  --palette-muted-wine: #553343;
+  --palette-muted-violet: #8c719a;
+  --palette-rose-blush: #d8bdb8;
+  --palette-antique-gold: #a98a53;
+  --palette-gold-highlight: #c6a66b;
+  --palette-warm-parchment: #f2eae0;
+
+  /* Supporting Tints Within the Violet Ember Hue Family (WCAG AA/AAA) */
+  --palette-muted-lavender: #b5a2c0;
+  --palette-deep-violet: #5d4d66;
+  --palette-wine-hover: #6d4256;
+  --palette-parchment-elevated: #faf5ee;
+  --palette-parchment-recessed: #e7ddd0;
+
+  /* Semantic Surfaces */
+  --bg-primary: var(--palette-deep-ink);
+  --bg-secondary: var(--palette-plum);
+  --surface-dark: var(--palette-plum);
+  --surface-wine: var(--palette-muted-wine);
+  --surface-light: var(--palette-warm-parchment);
+  --surface-light-elevated: var(--palette-parchment-elevated);
+  --surface-light-recessed: var(--palette-parchment-recessed);
+
+  /* Semantic Text — Dark Atmospheric Default */
+  --text-primary: var(--palette-warm-parchment); /* 15.29:1 on Deep Ink */
+  --text-secondary: var(--palette-rose-blush); /* 10.32:1 on Deep Ink */
+  --text-muted: var(--palette-muted-lavender); /* 7.72:1 on Deep Ink */
+
+  /* Semantic Text — Warm Parchment Reading Surfaces */
+  --text-on-light-primary: var(--palette-deep-ink); /* 15.29:1 on Parchment */
+  --text-on-light-secondary: var(--palette-plum); /* 13.16:1 on Parchment */
+  --text-on-light-muted: var(--palette-deep-violet); /* 6.48:1 on Parchment */
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(140, 113, 154, 0.24);
+  --border-strong: rgba(169, 138, 83, 0.45);
+  --border-light: rgba(85, 51, 67, 0.22);
+  --divider-subtle: rgba(216, 189, 184, 0.16);
+
+  /* Accents & Interactive States */
+  --accent-primary: var(--palette-antique-gold);
+  --accent-hover: var(--palette-gold-highlight);
+  --accent-soft: var(--palette-muted-violet);
+  --accent-on-light: var(--palette-muted-wine);
+  --accent-on-light-hover: var(--palette-wine-hover);
+
+  /* Focus Indicators */
+  --focus-ring-dark: var(--palette-gold-highlight); /* 7.87:1 on Deep Ink */
+  --focus-ring-light: var(--palette-muted-wine); /* 9.08:1 on Parchment */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* Active Surface Context Defaults (Dark) */
+  --surface-bg: var(--bg-primary);
+  --surface-fg: var(--text-primary);
+  --surface-fg-secondary: var(--text-secondary);
+  --surface-fg-muted: var(--text-muted);
+  --surface-border: var(--border-subtle);
+  --surface-accent: var(--accent-primary);
+  --surface-focus: var(--focus-ring-dark);
+
+  /* System Monospace Fallback Stack */
+  --font-mono-system: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Purposeful Motion Defaults (Preserved for M3+ Interactive Work) */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 260ms;
+  --motion-duration-slow: 420ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scoped Light Reading Surface Context (Warm Parchment) */
+[data-surface="parchment"],
+.surface-parchment {
+  color-scheme: light;
+  --surface-bg: var(--surface-light);
+  --surface-fg: var(--text-on-light-primary);
+  --surface-fg-secondary: var(--text-on-light-secondary);
+  --surface-fg-muted: var(--text-on-light-muted);
+  --surface-border: var(--border-light);
+  --surface-accent: var(--accent-on-light);
+  --surface-focus: var(--focus-ring-light);
+  background-color: var(--surface-bg);
+  color: var(--surface-fg);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Typography Tokens */
+  --font-serif: var(--font-cormorant-garamond), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-system);
+
+  /* Raw Palette Color Utilities */
+  --color-deep-ink: var(--palette-deep-ink);
+  --color-plum: var(--palette-plum);
+  --color-muted-wine: var(--palette-muted-wine);
+  --color-muted-violet: var(--palette-muted-violet);
+  --color-rose-blush: var(--palette-rose-blush);
+  --color-antique-gold: var(--palette-antique-gold);
+  --color-gold-highlight: var(--palette-gold-highlight);
+  --color-warm-parchment: var(--palette-warm-parchment);
+
+  /* Semantic Color Utilities */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-wine: var(--surface-wine);
+  --color-surface-light: var(--surface-light);
+  --color-surface-light-elevated: var(--surface-light-elevated);
+  --color-surface-light-recessed: var(--surface-light-recessed);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-light-primary: var(--text-on-light-primary);
+  --color-text-on-light-secondary: var(--text-on-light-secondary);
+  --color-text-on-light-muted: var(--text-on-light-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-on-light: var(--accent-on-light);
+  --color-accent-on-light-hover: var(--accent-on-light-hover);
+
+  --color-focus-ring: var(--focus-ring-dark);
+  --color-focus-ring-light: var(--focus-ring-light);
+
+  /* Legacy Alias Tokens Mapped Safely */
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
 }
 
-@media (prefers-color-scheme: dark) {
+/* ==========================================================================
+   Base Typography, Rendering & Accessibility Foundations
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --motion-duration-fast: 0.01ms;
+    --motion-duration-base: 0.01ms;
+    --motion-duration-slow: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Zero-specificity fallback so intentional reduced-motion alternatives can still opt in */
+  :where(*, *::before, *::after) {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background-color: var(--palette-muted-wine);
+  color: var(--palette-warm-parchment);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--surface-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
